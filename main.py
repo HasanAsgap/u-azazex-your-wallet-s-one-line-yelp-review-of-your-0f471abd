@@ -14,11 +14,12 @@ REVIEW = (
 
 
 def main() -> None:
-    assert 1 <= len(REVIEW) <= 199, len(REVIEW)
-    assert "\n" not in REVIEW
+    line = REVIEW.strip()
+    assert 1 <= len(line) <= 199, len(line)
+    assert "\n" not in line and line == REVIEW
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(REVIEW)
+        fh.write(line)
 
 
 if __name__ == "__main__":
